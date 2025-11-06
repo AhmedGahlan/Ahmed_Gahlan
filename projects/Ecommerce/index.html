@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Z Fashion | Luxury Wear</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">Z</div>
+      <nav class="nav">
+        <a href="#">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button id="cart-btn">🛒 <span id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Discover the Essence of Luxury</h1>
+      <p>Minimal designs. Timeless elegance. Made for you.</p>
+      <a href="#collection" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="collection" class="collection container">
+    <h2>New Collection</h2>
+    <div class="grid" id="product-list">
+      <!-- JS will inject products here -->
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about container">
+    <h2>About Z</h2>
+    <p>Z is a global fashion brand combining simplicity and sophistication.  
+      We deliver premium-quality designs crafted to perfection.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact container">
+    <h2>Contact</h2>
+    <p>Email: info@z-fashion.com</p>
+    <p>Instagram: @z.fashion</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 Z Fashion — All rights reserved.</p>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-panel">
+      <button class="close" id="close-cart">✕</button>
+      <h3>Your Cart</h3>
+      <div id="cart-items"></div>
+      <div class="cart-footer">
+        <span>Total: $<strong id="cart-total">0.00</strong></span>
+        <button id="checkout-btn" class="btn">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

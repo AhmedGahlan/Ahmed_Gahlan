@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ahmed Gahlan</title>
+
+  <!-- خطوط -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <h1 class="splash-text">AHMED GAHLAN</h1>
+</div>
+
+<style>
+  /* خلفية شاشة البداية */
+  #splash {
+    position: fixed;
+    inset: 0;
+    background: #0f1724; /* اللون الأساسي للموقع */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeOut 1s ease forwards;
+    animation-delay: 1.2s; /* وقت العرض قبل الاختفاء */
+  }
+
+  /* النص */
+  .splash-text {
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    animation: textPop 1s ease;
+  }
+
+  /* حركة ظهور الاسم */
+  @keyframes textPop {
+    0% { opacity: 0; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* حركة اختفاء الشاشة */
+  @keyframes fadeOut {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+</style>
+
+<script>
+  // منع التفاعل بالموقع لحد ما الانيميشن يخلص
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    document.getElementById('splash').style.display = 'none';
+    document.body.style.overflow = 'auto';
+  }, 3500); // المدة الإجمالية (عرض + خروج)
+</script>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div data-aos="fade-up" class="brand">
+        <div class="logo" id="logo">AG</div>
+        <div>
+          <div data-aos="zoom-in" style="font-weight:800">أحمد جهلان</div>
+          <div data-aos="zoom-in" class="muted-small">مبرمج • مطور مواقع وتطبيقات • رائد أعمال</div>
+        </div>
+      </div>
+
+      <nav class="desktop" aria-label="Main">
+        <a class="nav-btn" href="#about">عنّي</a>
+        <a class="nav-btn" href="#services">خدمات</a>
+        <a class="nav-btn" href="#projects">مشاريع</a>
+        <a class="nav-btn" href="#blog">المدونة</a>
+        <a class="nav-btn" href="#contact">تواصل</a>
+      </nav>
+
+      <button class="hamb" id="hamb" aria-label="قائمة">☰</button>
+    </header>
+
+    <!-- HERO -->
+    <section data-aos="fade-up" class="hero" id="home" aria-label="الرئيسية">
+      <div class="hero-card">
+        <h1 data-aos="zoom-in">ببني مواقع وتطبيقات</h1>
+        <p>مطور Full-stack ورائد أعمال — بشتغل معاك خطوة بخطوة من الفكرة لحد الإطلاق (Web • Mobile • Product).</p>
+
+        <div class="row" style="margin-top:12px;justify-content:space-between;align-items:center">
+          <div class="badges">
+            <span class="badge">HTML &amp; CSS</span>
+            <span class="badge">JavaScript</span>
+            <span class="badge">Flutter</span>
+            <span class="badge">PHP / Node</span>
+          </div>
+
+          <div style="display:flex;gap:8px">
+            <a class="nav-btn" href="#projects">شوف مشاريعي</a>
+            <a class="nav-btn" href="#contact">اطلب خدمة</a>
+          </div>
+        </div>
+
+        <div style="margin-top:16px" class="muted-small">
+          متاح للعمل الحر والتعاون مع شركات ناشئة — أرسل وصف موجز للمشروع والميزانية.
+        </div>
+      </div>
+
+      <aside class="profile">
+         
+          <!-- ضع رابط الصورة في السكربت أدناه أو استبدل بعلامة img -->
+           <img class="avatar" id="avatar" src="img/ahmed.jpg" alt="">
+        
+        <h3>أحمد جهلان</h3>
+        <div class="muted">مطور Full-stack &amp; رائد أعمال</div>
+        <p class="muted-small" style="margin-top:10px">خبرة في بناء منصات رقمية: مواقع، تطبيقات، وواجهات إدارة.</p>
+
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+          <a class="badge" href="#" id="link-gh">GitHub</a>
+          <a class="badge" href="https://www.linkedin.com/in/ahmed-gahlan" id="link-ln">LinkedIn</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT + SERVICES -->
+    <section data-aos="fade-up" id="about" class="grid-two" style="margin-top:18px">
+      <div class="card">
+        <h3>عنّي</h3>
+        <p class="muted-small" style="line-height:1.6">
+          مطور Full-Stack ورائد أعمال، بشوف البرمجة مش مجرد كود، لكنها وسيلة لتحويل فكرة لحاجة حقيقية بتكسب وتفيد الناس.
+بحوّل المشاريع من مجرد تصور في دماغ العميل لمنتج رقمي جاهز يشتغل بكفاءة، بتصميم ذكي وتجربة مستخدم تسيّب انطباع احترافي من أول لحظة.
+هدفي إن كل مشروع أشتغل عليه يبقى قصة نجاح جديدة
+        </p>
+
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <div class="badge">خبرة 8+ سنوات</div>
+          <div class="badge">متاح للعمل الحر</div>
+          <div class="badge">التسليم حسب الاتفاق</div>
+        </div>
+      </div>
+
+      <div class="card" id="services">
+        <h3>الخدمات</h3>
+        <div class="services" style="margin-top:10px">
+          <div class="item">
+            <div class="icon">🌐</div>
+            <div>
+              <strong>تطوير مواقع</strong>
+              <div class="muted-small">تصاميم سريعة الاستجابة، منصات ديناميكية وeCommerce.</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="icon">📱</div>
+            <div>
+              <strong>تطبيقات موبايل</strong>
+              <div class="muted-small">Flutter — تطبيقات iOS &amp; Android قابلة للإطلاق.</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="icon">🚀</div>
+            <div>
+              <strong>استشارات وMVP</strong>
+              <div class="muted-small">تحويل الفكرة إلى منتج قابل للتجربة والقياس في السوق.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section data-aos="fade-up" id="projects" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>أبرز المشاريع</h3>
+        <a class="nav-btn" href="#projects">كل المشاريع</a>
+      </div>
+
+      <div class="project-grid" style="margin-top:12px">
+       <article class="project">
+  <div class="thumb" style="background-image:url('img/webfixitojpg.jpg');background-size:cover;background-position:center"></div>
+  <h4>Fixito – منصة خدمات الصيانة</h4>
+  <p class="muted-small">موقع متكامل لطلب خدمات الصيانة المنزلية والتجارية، مع تطبيق فني مخصص وربط الطلب تلقائيًا بالفني المناسب حسب المنطقة.</p>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div class="muted-small">HTML • CSS • JS • PHP • MySQL</div>
+    <a class="nav-btn" href="https://fixitoeg.com" target="_blank">زيارة الموقع</a>
+  </div>
+</article>
+
+        <article class="project">
+          <div class="thumb" style="background-image:url(img/your.jpg);background-size:cover;background-position:center"></div>
+          <h4>منصة سياحية - your guide</h4>
+          <p class="muted-small">وقع إلكتروني يقدم خدمات وحلولًا رقمية لقطاع السياحة، حيث تعمل كوسيط يربط بين السياح ومقدمي الخدمات السياحية مثل الفنادق وشركات الطيران والرحلات والأنشطة. تسهل المنصة على المستخدمين استكشاف الوجهات، وحجز رحلاتهم وأماكن إقامتهم، والتعرف على الأنشطة الترفيهية المتاحة. .</p>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+            <div class="muted-small">HTML • CSS</div>
+            <a class="nav-btn" href="projects/your guide/index.html" target="_blank">زيارة الموقع</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="thumb" style="background-image:url(img/ecom.jpg);background-size:cover;background-position:center"></div>
+          <h4>متجر ملابس</h4>
+          <p class="muted-small">متجر إلكتروني لبيع الملابس هو موقع لعرض وبيع الأزياء عبر الإنترنت، حيث يمكن للعملاء تصفح المنتجات، رؤية صور عالية الجودة، اختيار المقاسات والألوان، والدفع إلكترونياً. يقدم تجربة تسوق مريحة وسهلة من خلال واجهة جذابة، ويدعم طرق دفع وشحن متعددة.</p>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+            <div class="muted-small">HTML • CSS • Js</div>
+            <a class="nav-btn" href="projects/Ecommerce/index.html"target="_blank">زيارة الموقع</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+<section data-aos="fade-up" id="skills" class="card skills-section">
+  <h3 class="section-title">مهاراتي</h3>
+  <p data-aos="slide-up" class="section-desc">
+    بحب أشتغل على المشاريع من أول فكرة التصميم لحد الإطلاق الفعلي 💡  
+    ودي أهم الأدوات والتقنيات اللي بستخدمها بشكل يومي 👇
+  </p>
+
+  <div class="skills-grid">
+    <div class="skill-box">
+      <div class="skill-icon">💻</div>
+      <div>
+        <strong>Frontend</strong>
+        <p class="muted-small">HTML • CSS • JavaScript • Bootstrap • React</p>
+      </div>
+    </div>
+
+    <div class="skill-box">
+      <div class="skill-icon">⚙️</div>
+      <div>
+        <strong>Backend</strong>
+        <p class="muted-small">PHP • Node.js • MySQL • REST API</p>
+      </div>
+    </div>
+
+    <div class="skill-box">
+      <div class="skill-icon">📱</div>
+      <div>
+        <strong>Mobile</strong>
+        <p class="muted-small">Flutter • Dart • Firebase • MySQL</p>
+      </div>
+    </div>
+
+    <div class="skill-box">
+      <div class="skill-icon">🎨</div>
+      <div>
+        <strong>UI / UX</strong>
+        <p class="muted-small">Figma • تصميم واجهات وتجربة مستخدم عملية</p>
+      </div>
+    </div>
+
+    <div class="skill-box">
+      <div class="skill-icon">🚀</div>
+      <div>
+        <strong>Other</strong>
+        <p class="muted-small">Git • GitHub • SEO • WordPress</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- BLOG -->
+    <section data-aos="fade-up" id="blog" style="margin-top:22px">
+      <h3>مقالات مفيدة</h3>
+      <div class="card" style="margin-top:12px">
+        <div class="blog-list">
+          <div class="post">
+            <div class="post-thumb"></div>
+            <div>
+              <div style="font-weight:700">كيف تبني MVP بسرعة</div>
+              <div class="muted-small">10 نوفمبر 2025 • قراءة 6 دقائق</div>
+            </div>
+          </div>
+
+          <div class="post">
+            <div class="post-thumb"></div>
+            <div>
+              <div style="font-weight:700">أفضل أدوات Flutter 2025</div>
+              <div class="muted-small">2 أكتوبر 2025 • قراءة 5 دقائق</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section data-aos="fade-up" id="contact" style="margin-top:22px">
+      <h3 data-aos="zoom-in">تواصل معي</h3>
+       <div class="contact-grid" style="margin-top:12px">
+    <div class="card form">
+      <input type="text" id="name" placeholder="الاسم الكامل" />
+      <input type="email" id="email" placeholder="البريد الإلكتروني" />
+      <textarea id="msg" rows="6" placeholder="وصف المشروع أو الرسالة"></textarea>
+      <button class="btn-primary" id="sendBtn" type="button">أرسل رسالة</button>
+      <div id="sendStatus" class="muted-small" style="margin-top:8px"></div>
+    </div>
+
+        <aside class="card">
+          <h4>طرق التواصل</h4>
+          <div style="margin-top:10px" class="muted-small">
+            <div>البريد: <a href="mailto:ahmedmogahlan512@gmail.com">ahmedmogahlan512@gmail.com</a></div>
+            <div style="margin-top:6px">واتساب: <a href="https://wa.me/201013588565">+201013588565</a></div>
+            <div style="margin-top:6px">لينكدإن: <a href="https://www.linkedin.com/in/ahmed-gahlan">https://www.linkedin.com/in/ahmed-gahlan</a></div>
+          </div>
+          <div style="margin-top:12px">
+            <strong>مستعد لاستلام مشاريع جديدة — دعنا نتحدث!</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> — أحمد جهلان — كل الحقوق محفوظة
+    </footer>
+  </div>
+  <!-- زر واتساب -->
+<a href="https://wa.me/201013588565" class="whatsapp-float bounce" target="_blank" title="تواصل على واتساب">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+</a>
+
+  <!-- mobile menu panel -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-hidden="true">
+    <div class="panel">
+      <a href="#about" onclick="toggleMenu()">عنّي</a>
+      <a href="#services" onclick="toggleMenu()">خدمات</a>
+      <a href="#projects" onclick="toggleMenu()">مشاريع</a>
+      <a href="#blog" onclick="toggleMenu()">المدونة</a>
+      <a href="#contact" onclick="toggleMenu()">تواصل</a>
+      <div style="margin-top:12px" class="muted-small">© <span id="year2"></span> AG</div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true,
+  });
+</script>
+
+  
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Guide</title>
+    <!-- Link Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="home">
+        <nav>
+              <a href="index.html" class="logo">
+                <img src="logo.png" alt="">
+                <h3>Your Guide</h3>
+              </a>
+             <div class="nav">
+                <a href="index.html" data-translate="home">Home</a>
+                <a href="#categores" data-translate="tourist_cities">Tourist cities</a>
+                <a href="#products" data-translate="tourist_attractions">Tourist attractions</a>
+                <a href="#about" data-translate="about">about</a>
+                <a href="#contacts" data-translate="contacts">contacts</a>
+            </div>
+            <div class="language-switcher">
+                <select id="language-selector">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="zh">中文 (Chinese)</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="ja">日本語 (Japanese)</option>
+                </select>
+            </div>
+            
+        </nav>
+        <div class="homepage">
+            <div class="content">
+                <h2 data-translate="visit_egypt">Visit Egypt with ease and safety</h2>
+                <h1 data-translate="discount">40% off</h1>
+                <h3 data-translate="unique_journey">Journey in a different and unique way</h3>
+                <button data-translate="book_now">older now</button>
+            </div>
+        </div>
+    </div>
+    <div class="section2" id="categores">
+        <div class="header1">
+            <h1 data-translate="tourist_cities">Tourist cities</h1>
+            <button data-translate="book_now">Book NOW</button>
+        </div>
+<div class="categories">
+    <div class="categores">
+        <div class="item1" onclick="window.location.href='cairo.html'">
+        <img src="img/cairo.jpg" alt="">
+        <h3 data-translate="cairo">Cairo</h3>
+        <h4><span data-translate="items">items</span>19</h4>
+        </div>
+
+        <div class="item2" onclick="window.location.href='aswan.html'">
+            <img src="img/aswan.jpg" alt="">
+            <h3 data-translate="aswan">Aswan</h3>
+            <h4><span data-translate="items">items</span>5</h4>
+       </div>
+        
+            <div class="item3" onclick="window.location.href='loxor.html'">
+                <img src="img/loxsor.jpg" alt="">
+                <h3 data-translate="luxor">Luxor</h3>
+                <h4><span data-translate="items">items</span>14</h4>
+            </div>
+
+          <div class="item4" onclick="window.location.href='sohag.html'">
+           <img src="img/sohag.jpeg" alt="">
+           <h3 data-translate="sohag">Sohag</h3>
+           <h4><span data-translate="items">items</span>5</h4>
+         </div>
+
+         <div class="item5" onclick="window.location.href='qena.html'">
+            <img src="img/dandarh.jpeg" alt="">
+            <h3 data-translate="qena">Qena</h3>
+            <h4><span data-translate="items">items</span>3</h4>
+        </div>
+    </div>
+</div>  
+    </div>
+
+    <div class="section3" id="products">
+        <div class="header2">
+            <h1  data-translate="tourist_attractions">Tourist attractions</h1>
+            <button onclick="window.location.href='https://my.matterport.com/show/?m=yc1fJfrKnBP'" data-translate="virtual_tour">Virtual tour</button>
+        </div>
+        <div class="products">
+            <div class="product-card" onclick="window.location.href='booking.html'">
+                <img src="img/products/karnak.jpg" alt="Karnak">
+                <div class="card-content">
+                    <h4>Karnak</h4>
+                    <h2>Karnak Temple is one of the most important landmarks of Luxor</h2>
+                    <div class="price-offer">
+                        <h3>$100</h3>
+                        <span class="offer">-30%</span>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i id="cart" class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="product-card" onclick="window.location.href='booking.html'">
+                <img src="img/products/shanhor.jpeg" alt="Shenhur Temple">
+                <div class="card-content">
+                    <h4>Shenhur</h4>
+                    <h2>Shenhur Temple is one of the most important landmarks of Qena</h2>
+                    <div class="price-offer">
+                        <h3>$100</h3>
+                        <span class="offer">-30%</span>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i id="cart" class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="product-card" onclick="window.location.href='booking.html'">
+                <img src="img/products/dandarah.jpg" alt="Dandrah Temple">
+                <div class="card-content">
+                    <h4>Dandrah</h4>
+                    <h2>Dandrah Temple is one of the most important landmarks of Qena</h2>
+                    <div class="price-offer">
+                        <h3>$100</h3>
+                        <span class="offer">-30%</span>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i id="cart" class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="product-card" onclick="window.location.href='booking.html'">
+                <img src="img/products/alqlha.jpeg" alt="Castle Temple">
+                <div class="card-content">
+                    <h4>Castle</h4>
+                    <h2>Karnak Temple is one of the most important landmarks of Qena</h2>
+                    <div class="price-offer">
+                        <h3>$100</h3>
+                        <span class="offer">-30%</span>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i id="cart" class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="product-card" onclick="window.location.href='booking.html'">
+                <img src="img/products/ahramat.jpeg" alt="Pyramids">
+                <div class="card-content">
+                    <h4>Pyramids</h4>
+                    <h2>Pyramids is one of the most important landmarks of Giza</h2>
+                    <div class="price-offer">
+                        <h3>$100</h3>
+                        <span class="offer">-30%</span>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i id="cart" class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="product-card" onclick="window.location.href='booking.html'">
+                <img src="img/products/karnak.jpg" alt="Karnak">
+                <div class="card-content">
+                    <h4>Karnak</h4>
+                    <h2>Karnak Temple is one of the most important landmarks of Luxor</h2>
+                    <div class="price-offer">
+                        <h3>$100</h3>
+                        <span class="offer">-30%</span>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i id="cart" class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="about" id="about">
+        <div class="img">
+            <img src="logo.png" alt="">
+        </div>
+        <div class="contant3">
+            <h1>About Your Guide</h1>
+            <h2 data-translate="about_us">Your Guide Company is a company that specializes in Pharaonic tourism trips and offers distinctive programs
+            </h2>
+        </div>
+    </div>
+
+    <div class="contacts" id="contacts">
+        <div class="contacts2">
+            <div class="logo2">
+                <a href="#" class="logo2">
+                    <img src="logo.png" alt="">
+                    <h3>Your Guide</h3>
+                  </a>
+            </div>
+            <div class="social">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+        </div>
+        <div class="rights">
+            <h5>Copyright © 2025 Ahmed Gahlan. some rights reserved</h5>
+        </div>
+    </div>
+</body>
+<script>
+    const languageSelector = document.getElementById('language-selector');
+
+    languageSelector.addEventListener('change', () => {
+        const selectedLang = languageSelector.value;
+
+        fetch(`lang/${selectedLang}.json`)
+            .then(response => response.json())
+            .then(data => {
+                document.querySelectorAll('[data-translate]').forEach(element => {
+                    const key = element.getAttribute('data-translate');
+                    element.textContent = data[key];
+                });
+            });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+</script>
+
+</html>
