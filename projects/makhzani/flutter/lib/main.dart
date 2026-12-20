@@ -8,11 +8,11 @@ void main() async {
   runApp(MakhzaniApp(prefs: prefs));
 }
 
-const green = Color(0xFF16624D);
-const deep = Color(0xFF153B32);
-const paper = Color(0xFFF5F7F3);
-const mint = Color(0xFFDCECE3);
-const ink = Color(0xFF193A30);
+const green = Color(0xFF3454D1);
+const deep = Color(0xFF182653);
+const paper = Color(0xFFF3F5FA);
+const mint = Color(0xFFE7EDFF);
+const ink = Color(0xFF182342);
 
 class Product {
   Product(this.id, this.name, this.cost, this.price, this.qty);
@@ -44,7 +44,7 @@ class MakhzaniApp extends StatelessWidget {
   final SharedPreferences prefs;
   @override Widget build(BuildContext context) => MaterialApp(
     title: 'مخزني', debugShowCheckedModeBanner: false,
-    theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: green), scaffoldBackgroundColor: paper, appBarTheme: const AppBarTheme(backgroundColor: paper, foregroundColor: ink), inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()), filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white, padding: const EdgeInsets.all(14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))))),
+    theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: green), scaffoldBackgroundColor: paper, appBarTheme: const AppBarTheme(backgroundColor: Colors.white, foregroundColor: ink, surfaceTintColor: Colors.transparent), inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()), filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white, padding: const EdgeInsets.all(14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))))),
     builder: (context, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
     home: StoreScreen(prefs: prefs),
   );
@@ -84,39 +84,39 @@ class _StoreScreenState extends State<StoreScreen> {
   }
   void notify(String message) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message), behavior: SnackBarBehavior.floating)); }
   Widget header(String title, String subtitle, [Widget? action]) => Padding(padding: const EdgeInsets.only(bottom: 16), child: Row(children: [
-    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontSize: 27,fontWeight: FontWeight.w900,color: ink)), Text(subtitle, style: const TextStyle(color: Color(0xFF53665C)))])), if(action!=null) action,
+    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontSize: 27,fontWeight: FontWeight.w900,color: ink)), Text(subtitle, style: const TextStyle(color: Color(0xFF63718B)))])), if(action!=null) action,
   ]));
-  Widget panel(Widget child) => Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: Colors.white,borderRadius: BorderRadius.circular(14),border: Border.all(color: const Color(0xFFDCE4DD))),child: child);
+  Widget panel(Widget child) => Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: Colors.white,borderRadius: BorderRadius.circular(14),border: Border.all(color: const Color(0xFFE0E5F0))),child: child);
   Widget totals(String title, Iterable<Sale> list) => Container(
-    padding: const EdgeInsets.all(18),decoration: BoxDecoration(color: deep,borderRadius: BorderRadius.circular(17)),
+    padding: const EdgeInsets.all(18),decoration: BoxDecoration(gradient: const LinearGradient(colors:[Color(0xFF263C9B),Color(0xFF5270E9)],begin:Alignment.topRight,end:Alignment.bottomLeft),borderRadius: BorderRadius.circular(19),boxShadow:const [BoxShadow(color:Color(0x263454D1),blurRadius:16,offset:Offset(0,6))]),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
-      Text(title, style: const TextStyle(color: Color(0xFFC2DED0))),
-      const SizedBox(height:8), Text(money(revenue(list)), style: const TextStyle(color: Colors.white,fontSize:32,fontWeight:FontWeight.w900)),
-      const SizedBox(height:12),const Divider(color:Color(0xFF537768)),const SizedBox(height:8),
+      Text(title, style: const TextStyle(color: Color(0xFFE2E9FF))),
+      const SizedBox(height:8), Text(money(revenue(list)), style: const TextStyle(color: Colors.white,fontSize:36,fontWeight:FontWeight.w900)),
+      const SizedBox(height:12),const Divider(color:Color(0xFF7186D6)),const SizedBox(height:8),
       Row(children:[Expanded(child: totalItem('عمليات البيع','${list.length}')), Expanded(child: totalItem('الربح الإجمالي',money(profit(list))))])
     ]),
   );
-  Widget totalItem(String label,String value) => Column(crossAxisAlignment: CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(color:Color(0xFFC2DED0),fontSize:12)),Text(value,style:const TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.bold))]);
-  Widget stat(String label,String value,{bool warn=false}) => Expanded(child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(fontSize:12,color:Color(0xFF53665C))),const SizedBox(height:5),Text(value,style:TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:warn?const Color(0xFFA34D17):ink))])));
+  Widget totalItem(String label,String value) => Column(crossAxisAlignment: CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(color:Color(0xFFE2E9FF),fontSize:12)),Text(value,style:const TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.bold))]);
+  Widget stat(String label,String value,{bool warn=false,IconData icon=Icons.inventory_2_outlined}) => Expanded(child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Container(width:34,height:34,decoration:BoxDecoration(color:warn?const Color(0xFFFFF0E7):mint,borderRadius:BorderRadius.circular(10)),child:Icon(warn?Icons.warning_amber:icon,size:20,color:warn?const Color(0xFFC75D1F):green)),const SizedBox(height:9),Text(label,style:const TextStyle(fontSize:12,color:Color(0xFF63718B))),const SizedBox(height:5),Text(value,style:TextStyle(fontSize:25,fontWeight:FontWeight.w900,color:warn?const Color(0xFFC75D1F):ink))])));
   Widget section(String text) => Padding(padding:const EdgeInsets.symmetric(vertical:14),child:Text(text,style:const TextStyle(fontSize:17,fontWeight:FontWeight.w800)));
   Widget saleRow(Sale s) => Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Row(children:[
-    const CircleAvatar(backgroundColor:mint,foregroundColor:green,child:Icon(Icons.trending_up)),const SizedBox(width:10),
-    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(s.name,style:const TextStyle(fontWeight:FontWeight.w700)),Text('${s.qty} قطعة · ${s.date.day}/${s.date.month}',style:const TextStyle(fontSize:12,color:Color(0xFF53665C)))])),Text(money(s.revenue),style:const TextStyle(fontWeight:FontWeight.bold))
+    const CircleAvatar(backgroundColor:mint,foregroundColor:green,child:Icon(Icons.receipt_long_outlined)),const SizedBox(width:10),
+    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(s.name,style:const TextStyle(fontWeight:FontWeight.w700)),Text('${s.qty} قطعة · ${s.date.day}/${s.date.month}',style:const TextStyle(fontSize:12,color:Color(0xFF63718B)))])),Text(money(s.revenue),style:const TextStyle(fontWeight:FontWeight.bold))
   ])));
   Widget productRow(Product p) => Padding(padding: const EdgeInsets.only(bottom:8),child:panel(Row(children:[
     const CircleAvatar(backgroundColor:mint,foregroundColor:green,child:Icon(Icons.inventory_2_outlined)),const SizedBox(width:10),
-    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(p.name,style:const TextStyle(fontWeight:FontWeight.w700)),Text('${money(p.price)} · ${p.qty} قطعة',style:TextStyle(fontSize:12,color:p.qty<=3?const Color(0xFFA34D17):const Color(0xFF53665C)))])),
+    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(p.name,style:const TextStyle(fontWeight:FontWeight.w700)),Text('${money(p.price)} · ${p.qty} قطعة',style:TextStyle(fontSize:12,color:p.qty<=3?const Color(0xFFC75D1F):const Color(0xFF63718B)))])),
     TextButton(onPressed:()=>editProduct(p),child:const Text('تعديل'))
   ])));
   Widget empty(String text) => panel(Center(child:Text(text)));
   Widget home() {
     final today = sales.where((s)=>sameDay(s.date,DateTime.now())).toList();
     return ListView(padding:const EdgeInsets.all(16),children:[
-      header('أهلاً بك 👋','نظرة سريعة على نشاط محلك'),
+      header('لوحة التحكم','نظرة سريعة على نشاط محلك', const Chip(avatar:Icon(Icons.calendar_today_outlined,size:16),label:Text('اليوم'))),
       totals('إجمالي المبيعات اليوم',today),const SizedBox(height:12),
       Row(children:[stat('المنتجات','${products.length}'),const SizedBox(width:10),stat('مخزون منخفض','${products.where((p)=>p.qty<=3).length}',warn:true)]),
       const SizedBox(height:14),
-      Row(children:[Expanded(child:FilledButton.icon(onPressed:newSale,icon:const Icon(Icons.add),label:const Text('بيع جديد'))),const SizedBox(width:10),Expanded(child:OutlinedButton.icon(onPressed:()=>editProduct(),icon:const Icon(Icons.add),label:const Text('منتج جديد')))]),
+      Row(children:[Expanded(child:FilledButton.icon(onPressed:newSale,icon:const Icon(Icons.add_shopping_cart),label:const Text('بيع جديد'))),const SizedBox(width:10),Expanded(child:OutlinedButton.icon(onPressed:()=>editProduct(),icon:const Icon(Icons.add_box_outlined),label:const Text('منتج جديد')))]),
       section('المبيعات الأخيرة'),if(sales.isEmpty)empty('لا توجد مبيعات'),...sales.take(3).map(saleRow)
     ]);
   }
@@ -159,7 +159,7 @@ class _StoreScreenState extends State<StoreScreen> {
     if(ok!=true||!mounted)return;setState(seed);await save();if(mounted)notify('تمت استعادة البيانات');
   }
   @override Widget build(BuildContext context)=>Scaffold(
-    appBar:AppBar(title:const Row(children:[CircleAvatar(backgroundColor:green,foregroundColor:Colors.white,child:Text('م',style:TextStyle(fontWeight:FontWeight.bold))),SizedBox(width:10),Text('مخزني',style:TextStyle(fontWeight:FontWeight.w900))]),actions:const [Padding(padding:EdgeInsets.symmetric(horizontal:12),child:Chip(label:Text('تجريبي'),backgroundColor:mint))]),
+    appBar:AppBar(title:const Row(children:[CircleAvatar(backgroundColor:green,foregroundColor:Colors.white,child:Icon(Icons.inventory_2_outlined,color:Colors.white)),SizedBox(width:10),Text('مخزني',style:TextStyle(fontWeight:FontWeight.w900))]),actions:const [Padding(padding:EdgeInsets.symmetric(horizontal:12),child:Chip(label:Text('تجريبي'),backgroundColor:mint))]),
     body:[home,inventory,salesPage,reports][page](),
     bottomNavigationBar:NavigationBar(backgroundColor:Colors.white,indicatorColor:mint,selectedIndex:page,onDestinationSelected:(value)=>setState(()=>page=value),destinations:const [
       NavigationDestination(icon:Icon(Icons.dashboard_outlined),selectedIcon:Icon(Icons.dashboard),label:'الرئيسية'),
