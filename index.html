@@ -149,9 +149,54 @@ html[lang=ar] .landing-mini{font-family:Tajawal,Arial,sans-serif}
 <section class="section"><div class="section-head"><div><span class="eyebrow" data-en="Process" data-ar="طريقة العمل">Process</span><h2 data-en="From idea to launch." data-ar="من الفكرة إلى الإطلاق.">From idea to launch.</h2></div></div><div class="process"><div class="step"><b data-en="01 · Discover" data-ar="01 · فهم المشروع">01 · Discover</b><p data-en="Understand your goals, audience and requirements." data-ar="فهم أهدافك وجمهورك ومتطلباتك.">Understand your goals, audience and requirements.</p></div><div class="step"><b data-en="02 · Plan & design" data-ar="02 · التخطيط والتصميم">02 · Plan & design</b><p data-en="Agree on scope, design direction and delivery plan." data-ar="الاتفاق على نطاق العمل والتصميم وخطة التسليم.">Agree on scope, design direction and delivery plan.</p></div><div class="step"><b data-en="03 · Build & test" data-ar="03 · التطوير والاختبار">03 · Build & test</b><p data-en="Develop and review the experience on different devices." data-ar="التطوير ومراجعة التجربة على مختلف الأجهزة.">Develop and review the experience on different devices.</p></div><div class="step"><b data-en="04 · Launch" data-ar="04 · الإطلاق">04 · Launch</b><p data-en="Deliver the agreed product and help with launch." data-ar="تسليم المنتج المتفق عليه والمساعدة في إطلاقه.">Deliver the agreed product and help with launch.</p></div></div></section>
 <section class="contact" id="contact"><div><span class="eyebrow" data-en="Get in touch" data-ar="تواصل معي">Get in touch</span><h2 data-en="Let's build something useful." data-ar="لنبنِ شيئًا مفيدًا.">Let's build something useful.</h2><p data-en="Tell me what you're working on, what you need and your expected timeline." data-ar="احكِ لي عن مشروعك وما تحتاجه والمدة المتوقعة للتنفيذ.">Tell me what you're working on, what you need and your expected timeline.</p><div class="actions"><a class="button primary" href="https://wa.me/201013588565" target="_blank" rel="noopener"><span data-en="Chat on WhatsApp" data-ar="تواصل عبر واتساب">Chat on WhatsApp</span> ↗</a></div><div class="contact-links"><a href="mailto:ahmedmogahlan512@gmail.com">ahmedmogahlan512@gmail.com</a><a href="https://www.linkedin.com/in/ahmed-gahlan" target="_blank" rel="noopener">LinkedIn ↗</a></div></div><form class="form" id="contactForm"><label class="field"><span data-en="Your name" data-ar="اسمك">Your name</span><input id="name" name="name" autocomplete="name" required maxlength="120"></label><label class="field"><span data-en="Email address" data-ar="البريد الإلكتروني">Email address</span><input id="email" name="email" type="email" autocomplete="email" required maxlength="180"></label><label class="field"><span data-en="Tell me about your project" data-ar="حدثني عن مشروعك">Tell me about your project</span><textarea id="msg" name="message" required rows="4" maxlength="3000"></textarea></label><button class="button primary" type="submit" id="sendBtn" data-en="Send message" data-ar="أرسل رسالتك">Send message</button><p id="sendStatus" role="status" aria-live="polite"></p></form></section>
 </main><footer class="wrap foot"><span>© <span id="year">2026</span> <span data-en="Ahmed Gahlan" data-ar="أحمد جهلان">Ahmed Gahlan</span></span><a href="#home" data-en="Back to top ↑" data-ar="العودة للأعلى ↑">Back to top ↑</a></footer>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script><script>
+<script>
 const root=document.documentElement,langButton=document.getElementById('lang'),nav=document.getElementById('nav'),menu=document.getElementById('menu');let lang='en';function tr(en,ar){return lang==='ar'?ar:en}function setLang(value){lang=value==='ar'?'ar':'en';root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en][data-ar]').forEach(el=>el.textContent=el.dataset[lang]);langButton.textContent=tr('العربية','English');document.title=tr('Ahmed Gahlan — Freelance Web & Mobile App Developer','أحمد جهلان — مطور مواقع وتطبيقات مستقل');try{localStorage.setItem('ag-lang',lang)}catch(e){}}let saved;try{saved=localStorage.getItem('ag-lang')}catch(e){}setLang(saved||'en');langButton.addEventListener('click',()=>setLang(tr('ar','en')));function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});document.getElementById('year').textContent=new Date().getFullYear();
-const form=document.getElementById('contactForm'),btn=document.getElementById('sendBtn'),status=document.getElementById('sendStatus');form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;btn.disabled=true;status.textContent=tr('Sending your message…','جاري إرسال رسالتك…');try{if(!window.emailjs)throw Error('Email service unavailable');emailjs.init("2MtR_Kfl-Juj_gYvm");await emailjs.send("service_0yu5g3l","template_t4ipj96",{from_name:form.elements.namedItem('name').value.trim(),reply_to:form.elements.namedItem('email').value.trim(),message:form.elements.namedItem('message').value.trim()});status.textContent=tr('Message sent successfully. Thank you!','تم إرسال الرسالة بنجاح. شكرًا لك!');form.reset()}catch(error){status.textContent=tr('Unable to send right now. Please contact me on WhatsApp or by email.','تعذر الإرسال الآن، تواصل معي عبر واتساب أو البريد الإلكتروني.')}finally{btn.disabled=false}});
+// Send via EmailJS's documented REST API, without a third-party SDK load.
+const form=document.getElementById('contactForm'),btn=document.getElementById('sendBtn'),status=document.getElementById('sendStatus');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(btn.disabled||!form.reportValidity())return;
+  const from_name=form.elements.namedItem('name').value.trim();
+  const reply_to=form.elements.namedItem('email').value.trim();
+  const message=form.elements.namedItem('message').value.trim();
+  if(!from_name||!reply_to||!message){
+    status.textContent=tr('Please complete all fields.','يرجى ملء جميع الحقول.');
+    return;
+  }
+  btn.disabled=true;
+  form.setAttribute('aria-busy','true');
+  status.textContent=tr('Sending your message…','جاري إرسال رسالتك…');
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch('https://api.emailjs.com/api/v1.0/email/send',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        service_id:'service_0yu5g3l',
+        template_id:'template_t4ipj96',
+        user_id:'2MtR_Kfl-Juj_gYvm',
+        template_params:{from_name,reply_to,message}
+      }),
+      signal:controller.signal
+    });
+    if(!response.ok){
+      const detail=await response.text();
+      throw Object.assign(new Error(detail||response.statusText),{status:response.status});
+    }
+    status.textContent=tr('Message sent successfully. Thank you!','تم إرسال الرسالة بنجاح. شكرًا لك!');
+    form.reset();
+  }catch(error){
+    console.error('Contact form / EmailJS:',error.status||error.name,error.message);
+    status.textContent=error.name==='AbortError'
+      ?tr('Sending timed out. Please check your connection or contact me directly.','انتهت مهلة الإرسال. تحقق من اتصالك أو تواصل معي مباشرة.')
+      :tr('Unable to send right now. Please contact me on WhatsApp or by email.','تعذر الإرسال الآن، تواصل معي عبر واتساب أو البريد الإلكتروني.');
+  }finally{
+    clearTimeout(timer);
+    btn.disabled=false;
+    form.removeAttribute('aria-busy');
+  }
+});
 </script><script>
 (()=>{const splash=document.getElementById('splash');const remove=()=>splash?.remove();if(matchMedia('(prefers-reduced-motion: reduce)').matches){remove();return}let completed=false;const finish=()=>{if(!completed){completed=true;remove()}};splash?.addEventListener('animationend',e=>{if(e.target===splash)finish()});setTimeout(finish,1000);
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-reveal');observer.unobserve(entry.target)}})},{threshold:0.08,rootMargin:'0px 0px -28px 0px'});document.querySelectorAll('.section-head,.featured,.project-card,.service,.about>div,.step,.contact').forEach(el=>{const isInitiallyVisible=el.getBoundingClientRect().top<innerHeight;if(!isInitiallyVisible){const siblings=[...el.parentElement.children].filter(x=>x.matches('.project-card,.service,.step'));const index=siblings.indexOf(el);if(index>=0)el.style.setProperty('--motion-delay',Math.min(index,3)*70+'ms');observer.observe(el)}})}
